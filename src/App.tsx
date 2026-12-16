@@ -1,147 +1,145 @@
-import { motion } from "framer-motion";
+import { useEffect, useState, type ReactNode } from 'react'
+import { education, experience, me, projects, skills } from './data/content'
 
-const fade = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-};
+type Theme = 'dark' | 'light'
+
+function ExternalLink({ href, children, className = 'link' }: { href: string; children: ReactNode; className?: string }) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer" className={className}>
+      {children}
+    </a>
+  )
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="border-t border-line py-10">
+      <h2 className="mb-6 text-sm font-medium text-muted">{title}</h2>
+      {children}
+    </section>
+  )
+}
 
 export default function App() {
+  const [theme, setTheme] = useState<Theme>(
+    () => (document.documentElement.dataset.theme as Theme) ?? 'dark',
+  )
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    try {
+      localStorage.setItem('theme', theme)
+    } catch {
+      // storage can be blocked; the toggle still works for this visit
+    }
+  }, [theme])
+
   return (
-    <div className="bg-[#0b0b13] text-white min-h-screen font-sans">
-
-      {/* NAVBAR */}
-      <div className="fixed w-full top-0 bg-black/40 backdrop-blur-md border-b border-white/10 z-50">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between">
-          <h1 className="font-semibold">Rahul Patil</h1>
-          <div className="flex gap-6 text-gray-400 text-sm">
-            <a href="#about">About</a>
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-            <a href="#contact">Contact</a>
-          </div>
-        </div>
-      </div>
-
-      {/* HERO */}
-      <section className="max-w-6xl mx-auto px-6 pt-32 pb-20">
-        <motion.div initial="hidden" animate="show" variants={fade}>
-          <p className="text-green-400 mb-3">● Open to opportunities</p>
-
-          <h1 className="text-6xl font-bold mb-3">
-            Rahul <span className="text-indigo-400 italic">Patil</span>
-          </h1>
-
-          <p className="text-gray-400 mb-6">
-            Full Stack Developer · ML Enthusiast
+    <div className="mx-auto max-w-2xl px-5">
+      <header className="py-12">
+        <div className="mb-8 flex items-center justify-between gap-4">
+          <p className="text-sm text-muted">
+            <span className="mr-2 inline-block size-2 rounded-full bg-green-500" />
+            {me.status}
           </p>
-
-          <p className="text-gray-300 max-w-xl mb-8">
-            Computer Science graduate experienced in full-stack systems and machine learning.
-            Focused on building scalable applications and clean backend architecture.
-          </p>
-
-          <div className="flex gap-4">
-            <a href="mailto:rahulrpatil1502@gmail.com" className="bg-indigo-500 px-5 py-2 rounded-lg">
-              Contact
-            </a>
-            <a href="https://github.com/RahulPatil-15" target="_blank" className="border border-gray-700 px-5 py-2 rounded-lg">
-              GitHub
-            </a>
-          </div>
-        </motion.div>
-      </section>
-
-      {/* ABOUT */}
-      <section id="about" className="max-w-6xl mx-auto px-6 pb-20">
-        <h2 className="text-indigo-400 text-sm mb-6 tracking-widest">ABOUT</h2>
-
-        <motion.p variants={fade} initial="hidden" whileInView="show" className="text-gray-300 leading-relaxed max-w-3xl">
-          Computer Science & Engineering graduate from KLE Technological University.
-          Experience building real-time systems and scalable backend APIs during internship at Pravinya Infotech.
-          Strong understanding of system design, data flow, and clean code practices.
-        </motion.p>
-      </section>
-
-      {/* PROJECTS */}
-      <section id="projects" className="max-w-6xl mx-auto px-6 pb-20">
-        <h2 className="text-indigo-400 text-sm mb-8 tracking-widest">PROJECTS</h2>
-
-        <div className="grid md:grid-cols-2 gap-8">
-
-          <motion.div whileHover={{ scale: 1.05 }} className="bg-white/5 border border-white/10 p-6 rounded-2xl">
-            <h3 className="text-xl mb-2">Real-Time Messaging Platform</h3>
-            <p className="text-gray-400 text-sm mb-4">
-              Full-stack chat app using Socket.IO for real-time communication and MongoDB for persistence.
-            </p>
-            <div className="text-xs text-gray-500">React · Node · MongoDB · JWT</div>
-          </motion.div>
-
-          <motion.div whileHover={{ scale: 1.05 }} className="bg-white/5 border border-white/10 p-6 rounded-2xl">
-            <h3 className="text-xl mb-2">Image Denoising CNN</h3>
-            <p className="text-gray-400 text-sm mb-4">
-              Deep learning autoencoder model published in IEEE for image restoration.
-            </p>
-            <div className="text-xs text-gray-500">Python · PyTorch</div>
-          </motion.div>
-
+          <button
+            type="button"
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            className="cursor-pointer rounded-md border border-line px-3 py-1 text-sm"
+          >
+            {theme === 'dark' ? 'Light' : 'Dark'} mode
+          </button>
         </div>
-      </section>
-
-      {/* EXPERIENCE */}
-      <section className="max-w-6xl mx-auto px-6 pb-20">
-        <h2 className="text-indigo-400 text-sm mb-6 tracking-widest">EXPERIENCE</h2>
-
-        <motion.div variants={fade} initial="hidden" whileInView="show">
-          <h3 className="text-lg">Full Stack Developer Intern</h3>
-          <p className="text-gray-400 text-sm mb-2">Pravinya Infotech · Jan 2024 – May 2024</p>
-          <ul className="text-gray-300 text-sm space-y-2">
-            <li>• Built LMS modules using React, Node.js, MongoDB</li>
-            <li>• Developed secure APIs with JWT & RBAC</li>
-            <li>• Integrated full system data flow</li>
-            <li>• Improved performance via query optimization</li>
-          </ul>
-        </motion.div>
-      </section>
-
-      {/* SKILLS */}
-      <section id="skills" className="max-w-6xl mx-auto px-6 pb-20">
-        <h2 className="text-indigo-400 text-sm mb-6 tracking-widest">SKILLS</h2>
-
-        <div className="flex flex-wrap gap-3">
-          {[
-            "React","Node.js","Express","MongoDB",
-            "Tailwind","TypeScript","Python","JWT","MySQL"
-          ].map((s) => (
-            <span key={s} className="bg-white/10 px-4 py-2 rounded-lg text-sm">
-              {s}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      {/* CONTACT */}
-      <section id="contact" className="max-w-6xl mx-auto px-6 pb-20">
-        <h2 className="text-indigo-400 text-sm mb-6 tracking-widest">CONTACT</h2>
-
-        <p className="text-gray-400 mb-4">
-          Available for full-time roles.
+        <h1 className="text-4xl font-semibold tracking-tight">{me.name}</h1>
+        <p className="mt-1 text-muted">
+          {me.role}
         </p>
+        <p className="mt-5 text-lg leading-relaxed">{me.intro}</p>
+        <nav className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+          <ExternalLink href={me.resume} className="rounded-md bg-fg px-4 py-2 font-medium text-bg">
+            Résumé
+          </ExternalLink>
+          <a href={`mailto:${me.email}`} className="link">Email</a>
+          <ExternalLink href={me.github}>GitHub</ExternalLink>
+          <ExternalLink href={me.linkedin}>LinkedIn</ExternalLink>
+          <ExternalLink href={me.x}>X</ExternalLink>
+        </nav>
+      </header>
 
-        <div className="flex gap-4">
-          <a href="mailto:rahulrpatil1502@gmail.com" className="bg-indigo-500 px-5 py-2 rounded-lg">
-            Email
-          </a>
-          <a href="https://linkedin.com/in/rahulrpatil15" className="border border-gray-700 px-5 py-2 rounded-lg">
-            LinkedIn
-          </a>
-        </div>
-      </section>
+      <main>
+        <Section title="Projects">
+          <div className="space-y-10">
+            {projects.map((p) => (
+              <article key={p.name}>
+                {p.image && (
+                  <ExternalLink href={p.live} className="mb-4 block">
+                    <img
+                      src={p.image}
+                      alt={`${p.name} home screen`}
+                      width={1280}
+                      height={800}
+                      className="h-auto w-full rounded-lg border border-line"
+                    />
+                  </ExternalLink>
+                )}
+                <h3 className="text-lg font-medium">{p.name}</h3>
+                <p className="mt-1">{p.summary}</p>
+                <p className="text-muted">{p.detail}</p>
+                <p className="mt-2 text-sm text-muted">{p.stack.join(' · ')}</p>
+                <p className="mt-2 flex gap-5 text-sm">
+                  {p.live && <ExternalLink href={p.live}>Live</ExternalLink>}
+                  {p.paper && <ExternalLink href={p.paper}>Paper</ExternalLink>}
+                  <ExternalLink href={p.code}>Code</ExternalLink>
+                </p>
+              </article>
+            ))}
+          </div>
+        </Section>
 
-      {/* FOOTER */}
-      <div className="text-center text-gray-500 pb-6">
-        © 2026 Rahul Patil
-      </div>
+        <Section title="Experience">
+          <h3 className="font-medium">
+            {experience.role}, {experience.company}
+          </h3>
+          <p className="text-sm text-muted">{experience.period}</p>
+          <ul className="mt-3 list-disc space-y-1 pl-5">
+            {experience.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        </Section>
 
+        <Section title="Education">
+          <ul className="space-y-4">
+            {education.map((e) => (
+              <li key={e.title}>
+                <p className="font-medium">{e.title}</p>
+                <p className="text-sm text-muted">
+                  {e.place} · {e.period}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section title="Skills">
+          <dl className="space-y-2">
+            {skills.map((s) => (
+              <div key={s.group} className="flex flex-col sm:flex-row">
+                <dt className="w-32 shrink-0 text-muted">{s.group}</dt>
+                <dd>{s.items}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+      </main>
+
+      <footer className="border-t border-line py-10">
+        <p>
+          Hiring for a developer role? Write to{' '}
+          <a href={`mailto:${me.email}`} className="link inline-block">{me.email}</a>
+        </p>
+        <p className="mt-4 text-sm text-muted">© {new Date().getFullYear()} {me.name}</p>
+      </footer>
     </div>
-  );
+  )
 }

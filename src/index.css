@@ -1,6 +1,37 @@
 @import "tailwindcss";
+@import "@fontsource-variable/geist";
+
+@theme inline {
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #111113;
+  --fg: #ededef;
+  --muted: #a0a0a8;
+  --line: #2a2a2f;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --fg: #18181b;
+  --muted: #5f5f68;
+  --line: #e4e4e7;
+}
 
 body {
-  background: #000;
-  color: #fff;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+
+@utility link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
