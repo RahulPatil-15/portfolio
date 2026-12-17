@@ -4,7 +4,7 @@ export const me = {
   name: 'Rahul Patil',
   role: 'Design · Develop · Build',
   intro:
-    'I turn ideas into design and build products for the web, caring about both how they work and how they feel to use.',
+    'I design and build web products, caring about how they work and how they feel to use.',
   status: 'Open to full-time roles',
   email: 'rahulrpatil1502@gmail.com',
   github: 'https://github.com/RahulPatil-15',
