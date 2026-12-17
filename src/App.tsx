@@ -1,7 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { education, experience, me, projects, skills } from './data/content'
-
-type Theme = 'dark' | 'light'
 
 function ExternalLink({ href, children, className = 'link' }: { href: string; children: ReactNode; className?: string }) {
   return (
@@ -20,20 +18,18 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
+// The theme lives on <html>, so the server and browser render the same markup.
+function toggleTheme() {
+  const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'
+  document.documentElement.dataset.theme = theme
+  try {
+    localStorage.setItem('theme', theme)
+  } catch {
+    // storage can be blocked; the toggle still works for this visit
+  }
+}
+
 export default function App() {
-  const [theme, setTheme] = useState<Theme>(
-    () => (document.documentElement.dataset.theme as Theme) ?? 'dark',
-  )
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    try {
-      localStorage.setItem('theme', theme)
-    } catch {
-      // storage can be blocked; the toggle still works for this visit
-    }
-  }, [theme])
-
   return (
     <div className="mx-auto max-w-2xl px-5">
       <header className="py-12">
@@ -44,10 +40,11 @@ export default function App() {
           </p>
           <button
             type="button"
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            onClick={toggleTheme}
             className="cursor-pointer rounded-md border border-line px-3 py-1 text-sm"
           >
-            {theme === 'dark' ? 'Light' : 'Dark'} mode
+            <span className="light:hidden">Light mode</span>
+            <span className="hidden light:inline">Dark mode</span>
           </button>
         </div>
         <h1 className="text-4xl font-semibold tracking-tight">{me.name}</h1>

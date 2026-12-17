@@ -59,7 +59,7 @@ export const experience = {
 }
 
 export const education = [
-  { title: 'B.E. Computer Science and Engineering', place: 'KLE Technological University, Hubballi', period: '2021 – 2025' },
+  { title: 'Bachelor of Engineering in Computer Science and Engineering', place: 'KLE Technological University, Hubballi', period: '2021 – 2025' },
 ]
 
 export const skills = [

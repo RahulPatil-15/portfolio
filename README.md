@@ -1,12 +1,20 @@
-# Portfolio
+# Rahul Patil · Portfolio
 
-My portfolio, built with React, TypeScript, Vite and Tailwind CSS.
+My personal site with projects, experience and résumé.
 
-## Run
+**Live:** https://rahulrpatil.in
+
+## Stack
+React, TypeScript, Vite, Tailwind CSS. Deployed on Vercel.
+
+## Run locally
 ```bash
 npm install
 npm run dev
 ```
 
 ## Edit
-All text and links are in `src/data/content.ts`.
+Most text and links are in `src/data/content.ts`.
+
+## SEO
+The build pre-renders the page to HTML, so crawlers can read it without JavaScript.
